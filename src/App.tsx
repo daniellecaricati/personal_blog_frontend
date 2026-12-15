@@ -5,26 +5,29 @@ import { Navbar} from './components/navbar/Navbar';
 import { Footer } from './components/footer/Footer';
 import { Profile } from './pages/profile/Profile';
 import { Login } from './pages/login/Login';
+import { AuthProvider } from './contexts/AuthProvider';
 
 
 const App: React.FC = () => {
   return (
-    <BrowserRouter>
-      <div className="flex flex-col min-h-screen bg-zinc-50">
-        <Navbar />
-        
-          <div className="flex-grow">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/home" element={<Home />} />
-              <Route path="/profile" element={<Profile />} />
-              <Route path="/login" element={<Login />} />                
-            </Routes>
-          </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <div className="flex flex-col min-h-screen bg-zinc-50">
+          <Navbar />
+          
+            <div className="flex-grow">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/home" element={<Home />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/login" element={<Login />} />                
+              </Routes>
+            </div>
 
-        <Footer />
-      </div>    
-    </BrowserRouter>
+          <Footer />
+        </div>    
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
