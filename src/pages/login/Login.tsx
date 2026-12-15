@@ -1,20 +1,40 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect, type ChangeEvent, type FormEvent } from 'react';
 import {User, Lock, ArrowRight} from '@phosphor-icons/react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ClipLoader } from 'react-spinners';
+import { useAuth } from '../../contexts/UseAuth';
+import type UserLogin from '../../models/UserLogin';
 
 export const Login: React.FC = () => {
-    const [formData, setFormData] = useState({
+    const navigate = useNavigate();
+    const { user, handleLogin, isLoading } = useAuth();
+    const [userLogin, setUserLogin] = useState<UserLogin>({
+        id: 0,
+        name: '',
         username:'',
-        password:'',
+        password: '',
+        photo: '',
+        token: '',
     });
 
-    const handleChange = (e:React.ChangeEvent<HTMLInputElement>) => {
-        setFormData({...formData,[e.target.name]:e.target.value});
-    };
+    useEffect(() => {
+        if (user.token !== '') {
+            navigate('/home');
+        }
+    }, [user, navigate]);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    function updateState(e: ChangeEvent<HTMLInputElement>) {
+        setUserLogin({
+            ...userLogin,
+            [e.target.name]: e.target.value,
+        });
+    }
+
+    async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-        console.log('Login submitted:', formData);
-    };
+        await handleLogin(userLogin);
+    }
+
 
     return (
         <main className="min-h-screen bg-zinc-50 pr-32 pb-20 px-6 md:px-10 flex items-center justify-center">
@@ -52,7 +72,7 @@ export const Login: React.FC = () => {
                     <form onSubmit={handleSubmit} className="space-y-5">
 
                         <div>
-                            <label className="block text-sm font-medium text-zinc-700 mb-1.5">Username</label>
+                            <label htmlFor="username" className="block text-sm font-medium text-zinc-700 mb-1.5">Username</label>
                             <div className="relative">
                                 <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
                                     <User size={20} />
@@ -62,14 +82,14 @@ export const Login: React.FC = () => {
                                 id="username"
                                 name="username"
                                 placeholder="username"
-                                value={formData.username}
-                                onChange={handleChange}
+                                value={userLogin.username}
+                                onChange={updateState}
                                 className="w-full pl-11 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline focus:ring-2 focus:ring-zinc-950 focus:bg-white-transition" required />
                             </div>
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-zinc-700 mb-1.5">Password</label>
+                            <label htmlFor="password" className="block text-sm font-medium text-zinc-700 mb-1.5">Password</label>
                             <div className="relative">
                                 <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
                                     <Lock size={20} />
@@ -79,28 +99,28 @@ export const Login: React.FC = () => {
                                 id="password"
                                 name="password"
                                 placeholder="********"
-                                value={formData.password}
-                                onChange={handleChange}
+                                value={userLogin.password}
+                                onChange={updateState}
                                 className="w-full pl-11 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-zinc-950 focus:bg-white transition" required />
                             </div>
                         </div>
 
                         <div className="pt-2">
                             <button
-                            type="submit"
+                            type="submit" disabled={isLoading}
                             className="w-full bg-zinc-950 text-white font-semibold py-3.5 px-6 rounded-xl hover:bg-zinc-800 transition duration-300 shadow lg text-center flex items-center justify-center gap-2">
-                                Log in
-                                <ArrowRight size={18} weight="bold" />
+                                {isLoading ? ( <ClipLoader color="#ffffff" size={20} /> ) : ( <> <span>Log in </span>
+                                <ArrowRight size={18} weight="bold" /> </> )}
                             </button>
                         </div>
                 
                         <div className="text-center pt-4 border-t border-zinc-100 mt-6">
                             <p className="text-sm text-zinc-600">
                                 Don't have an account yet? {''}
-                                <a href="/profile"
+                                <Link to="/profile"
                                 className="font-semibold text-zinc-950 hover:underline transition">
                                     Create a new account
-                                </a>
+                                </Link>
                             </p>
                         </div>
 
