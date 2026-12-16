@@ -1,40 +1,89 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { SignOutIcon } from '@phosphor-icons/react';
+import { useAuth } from '../../contexts/UseAuth';
 
-export const Navbar = () => {
- 
-  const userAvatarUrl: string = "https://randomuser.me/api/portraits/women/44.jpg";
+export const Navbar: React.FC = () => {
+    const navigate = useNavigate();
+    const { user, handleLogout } = useAuth();
 
-  return (
-    // Fixed, floating navbar with shadow and blur effect
-    <header className="fixed top-6 left-0 right-0 z-50 px-6">
-      <nav className="max-w-7xl mx-auto bg-white/90 backdrop-blur-sm border border-zinc-100 rounded-full px-8 py-4 shadow-xl flex items-center justify-between">
-        
+    const defaultAvatarUrl: string =
+        'https://randomuser.me/api/portraits/women/44.jpg';
 
-        <div className="text-2xl font-bold text-zinc-950 tracking-tight"> 
-          <Link to='/' className="text-2xl font-bold">Personal Blog</Link>
-        </div>
+    const isAuthenticated = user.token !== '';
 
-        <ul className="flex items-center gap-10 text-lg font-medium text-zinc-700">
-          <li><a href="/posts" className="hover:text-zinc-950 font-semibold">Posts</a></li>
-          <li><a href="/themes" className="hover:text-zinc-950 transition">Themes</a></li>
-          <li><a href="create-theme" className="hover:text-zinc-950 transition">Create Theme</a></li>
-          <li><a href="/profile" className="hover:text-zinc-950 transition">Profile</a></li>
-        </ul>
+    function logout() {
+        handleLogout();
+        alert('You have been logged out.');
+        navigate('/login');
+    }
 
-        {/* User Profile Section */}
-        <div className="flex items-center gap-4 border-l pl-6 border-zinc-100">
-          <img 
-            src={userAvatarUrl} 
-            alt="User Profile" 
-            className="w-11 h-11 rounded-full object-cover border-2 border-zinc-100"
-          />
-          <Link to="/login" className="text-lg font-medium text-zinc-700 hover:text-red-600 transition">
-            Exit
-          </Link>
-        </div>
+    return (
+        <header className="fixed top-4 left-0 right-0 z-50 px-4 md:px-6">
+            <nav className="max-w-7xl mx-auto h-18 bg-white/90 backdrop-blur-sm border border-zinc-200 rounded-full px-6 shadow-md flex items-center justify-between gap-4">
+                {/* Logo / Brand Name */}
+                <Link
+                    to="/home"
+                    className="text-xl md:text-2xl font-extrabold text-zinc-950 tracking-tight whitespace-nowrap shrink-0"
+                >
+                    Personal Blog
+                </Link>
 
-      </nav>
-    </header>
-  );
+                {/* Navigation Links */}
+                <ul className="flex items-center gap-5 md:gap-8 text-sm md:text-base font-medium text-zinc-700">
+                    <li className="whitespace-nowrap">
+                        <Link to="/posts" className="hover:text-zinc-950 transition">
+                            Posts
+                        </Link>
+                    </li>
+                    <li className="whitespace-nowrap">
+                        <Link to="/themes" className="hover:text-zinc-950 transition">
+                            Themes
+                        </Link>
+                    </li>
+                    <li className="whitespace-nowrap">
+                        <Link
+                            to="/create-theme"
+                            className="hover:text-zinc-950 transition"
+                        >
+                            Create Theme
+                        </Link>
+                    </li>
+                    <li className="whitespace-nowrap">
+                        <Link to="/profile" className="hover:text-zinc-950 transition">
+                            Profile
+                        </Link>
+                    </li>
+                </ul>
+
+                {/* User Profile / Auth Actions */}
+                <div className="flex items-center gap-3 border-l pl-5 border-zinc-200 shrink-0">
+                    {isAuthenticated ? (
+                        <>
+                            <img
+                                src={user.photo || defaultAvatarUrl}
+                                alt={user.name || user.username || 'User Profile'}
+                                className="w-9 h-9 rounded-full object-cover border-2 border-zinc-100"
+                            />
+                            <button
+                                type="button"
+                                onClick={logout}
+                                className="flex items-center gap-1.5 text-sm md:text-base font-medium text-zinc-700 hover:text-red-600 transition cursor-pointer whitespace-nowrap"
+                            >
+                                <SignOutIcon size={18} />
+                                <span>Exit</span>
+                            </button>
+                        </>
+                    ) : (
+                        <Link
+                            to="/login"
+                            className="bg-zinc-950 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-zinc-800 transition whitespace-nowrap inline-flex items-center justify-center"
+                        >
+                            Log in
+                        </Link>
+                    )}
+                </div>
+            </nav>
+        </header>
+    );
 };

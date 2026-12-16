@@ -6,6 +6,7 @@ import { Footer } from './components/footer/Footer';
 import { Profile } from './pages/profile/Profile';
 import { Login } from './pages/login/Login';
 import { AuthProvider } from './contexts/AuthProvider';
+import { ThemeList } from './components/theme/themelist/ThemeList';
 
 
 const App: React.FC = () => {
@@ -20,7 +21,8 @@ const App: React.FC = () => {
                 <Route path="/" element={<Home />} />
                 <Route path="/home" element={<Home />} />
                 <Route path="/profile" element={<Profile />} />
-                <Route path="/login" element={<Login />} />                
+                <Route path="/login" element={<Login />} />  
+                <Route path="/themes" element={<ThemeList />} />              
               </Routes>
             </div>
 
