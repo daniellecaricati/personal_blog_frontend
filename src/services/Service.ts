@@ -29,3 +29,8 @@ export const login = async (url: string, creds: UserLogin, setData: (data: UserL
     }
 
 }
+
+export const search = async <T>(url: string, setData: (data: T) => void, headers: Record<string, unknown>) => {
+    const response = await api.get<T>(url, headers);
+    setData(response.data);
+}
