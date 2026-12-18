@@ -34,3 +34,15 @@ export const search = async <T>(url: string, setData: (data: T) => void, headers
     const response = await api.get<T>(url, headers);
     setData(response.data);
 }
+
+export const register = async <T> (url: string, data: T, setData: (data: T) => void, headers: Record<string, unknown>) => {
+    const response = await api.post<T>(url, data, headers);
+    setData(response.data);
+};
+
+export const update = async <T> (url: string, data: T, setData: (data: T) => void, headers: Record<string, unknown>) => {
+    const response = await api.put<T>(url, data, headers);
+    setData(response.data);
+};
+
+

@@ -7,6 +7,7 @@ import { Profile } from './pages/profile/Profile';
 import { Login } from './pages/login/Login';
 import { AuthProvider } from './contexts/AuthProvider';
 import { ThemeList } from './components/theme/themelist/ThemeList';
+import { FormTheme } from './components/theme/formTheme/FormTheme';
 
 
 const App: React.FC = () => {
@@ -22,7 +23,9 @@ const App: React.FC = () => {
                 <Route path="/home" element={<Home />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/login" element={<Login />} />  
-                <Route path="/themes" element={<ThemeList />} />              
+                <Route path="/themes" element={<ThemeList />} />     
+                <Route path="/create-theme" element={<FormTheme />} />
+                <Route path="/edit-theme/:id" element={<FormTheme />} />      
               </Routes>
             </div>
 
