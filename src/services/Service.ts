@@ -45,4 +45,7 @@ export const update = async <T> (url: string, data: T, setData: (data: T) => voi
     setData(response.data);
 };
 
+export const remove = async (url: string, headers: Record<string, unknown>) => {
+     await api.delete(url, headers);
+};
 
