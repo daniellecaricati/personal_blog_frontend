@@ -1,6 +1,8 @@
 import React from 'react';
+import { ModalPost } from '../../components/post/modalpost/ModalPost';
+import { Link } from 'react-router-dom';
 
-const heroImageUrl: string = "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=800&auto=format&fit=crop";
+const heroImageUrl: string = "/images/People.jpeg";
 
 export const Home: React.FC = () => {
   return (
@@ -15,11 +17,17 @@ export const Home: React.FC = () => {
           <p className="text-2xl text-zinc-600 max-w-xl">
             Share Your thoughts here. A place for readers and writers to connect.
           </p>
-          <button className="bg-zinc-950 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-zinc-800 transition duration-300 shadow-lg">
-            Explore Posts
-          </button>
-        </div>
 
+          <div className="flex flex-wrap items-center gap-4">
+            <ModalPost />
+              <Link
+                  to="/posts"
+                  className="bg-white text-zinc-950 border border-zinc-200 px-8 py-4 rounded-full font-semibold text-lg hover:bg-zinc-100 transition duration-300"
+              >
+               Explore Posts
+            </Link>
+          </div>
+        </div>
         {/* Right Image Content */}
         <div className="md:w-1/2 flex justify-center md:justify-end relative">
           <div className="absolute -bottom-6 -left-6 w-72 h-72 bg-blue-100 rounded-3xl opacity-50 filter blur-2xl"></div>
