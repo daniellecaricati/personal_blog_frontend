@@ -1,232 +1,109 @@
-import React, { useState, useEffect } from 'react';
-import { User, Lock, Image as ImageIcon } from '@phosphor-icons/react';
-import { useNavigate } from 'react-router-dom';
-import { ClipLoader } from 'react-spinners';
-import { createUser } from '../../services/Service';
-import type UserModel from '../../models/User'; //Alias to User.ts from models/User
-
+import React, { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { EnvelopeSimpleIcon, IdentificationBadgeIcon, PlusIcon, SignOutIcon } from "@phosphor-icons/react";
+import { useAuth } from "../../contexts/UseAuth";
 
 export const Profile: React.FC = () => {
-
     const navigate = useNavigate();
+    const { user, handleLogout } = useAuth();
 
-    const [isLoading, setIsLoading] = useState<boolean>(false);
-    const[confirmPassword, setConfirmPassword] = useState<string>('');
-    const[error, setError]= useState<string>('');
+    const defaultAvatarUrl: string = 'https://randomuser.me/api/portraits/women/44.jpg';
 
-    const[user, setUser] = useState<UserModel>({
-        id:0,
-        name: '',
-        username: '',
-        password: '',
-        photo: '',
-        post: null,
-    });
+    const defaultCoverUrl: string = 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1400&auto=format&fit=crop';
 
     useEffect(() => {
-        if(user.id !== 0) {
-            handleRedirect();
+        if (user.token === '') {
+            alert('You must be logged in to access your profile.');
+            navigate('/login');
         }
-    }, [user]);
+    }, [user.token, navigate]);
 
-    function handleRedirect() {
+    function logout() {
+        handleLogout();
+        alert('You have been logged out.');
         navigate('/login');
     }
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setUser({ ...user, [e.target.name]: e.target.value });
-    };
-
-   const handleConfirmPassword = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setConfirmPassword(e.target.value);
-   }
-
-   async function handleCreateUser(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setError('');
-
-    if (confirmPassword === user.password && user.password.length >= 8) {
-        setIsLoading(true);
-        try {
-            await createUser('/users/create', user, setUser);
-            alert('User created successfully!');
-        } catch (err) {
-            console.error('Error creating user:', err);
-            alert('Error processing registration! User may already exist.');
-            setUser({ ...user, password: ''});
-            setConfirmPassword('');
-        }
-        setIsLoading(false);
-    } else {
-        setError('Inconsistent data! Passwords must match and be at least 8 characters long.');
-        setUser({...user, password:''});
-        setConfirmPassword('');
-    }
-   }
-
     return (
-        <main className="min-h-screen bg-zinc-50 pt-32 pb-20 px-6 md:px-10 flex items-center justify-center">
-            <div className="max-w-5xl w-full mx-auto bg-white border border-zinc-100 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
-                
-                {/* Left Side: Photo & Banner */}
-                <div className="relative bg-zinc-900 hidden md:flex flex-col justify-end p-10 overflow-hidden">
-                    <div className="absolute inset-0">
-                        <img
-                            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop"
-                            alt="Community writing and profile setup"
-                            className="w-full h-full object-cover opacity-60"
+        <main className="min-h-screen bg-zinc-50 pt-28 pb-20 px-6 md:px-10">
+            <div className="max-w-4xl mx-auto">
+                <section className="bg-white border border-zinc-100 rounded-3xl shadow-xl overflow-hidden">
+                    {/*  Cover Banner  */}
+                    <div className="relative h-56 md:h-64 w-full bg-zinc-900">
+                        <img 
+                            src={defaultCoverUrl}
+                            alt="Profile cover banner"
+                            className="w-full h-full object-cover opacity-80"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
-                    </div>
-                    <div className="relative z-10 space-y-3">
-                        <h2 className="text-3xl font-extrabold text-white tracking-tight">
-                            Join Our Writer Network
-                        </h2>
-                        <p className="text-zinc-300 text-sm">
-                            Create your profile to share thoughts, engage with posts, and personalize your experience.
-                        </p>
-                    </div>
-                </div>
-
-                {/* Right Side: Form */}
-                <div className="p-8 md:p-12 flex flex-col justify-center">
-                    <div className="mb-8">
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-zinc-950 tracking-tight">
-                            Create Profile
-                        </h1>
-                        <p className="text-zinc-500 mt-2 text-sm">
-                            Please fill in your details to set up your account.
-                        </p>
+                        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/70 via-zinc-950/20 to-transparent" />                       
                     </div>
 
-                    {error && (
-                        <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm font-medium">
-                            {error}
-                        </div>
-                    )}
+                    {/* Profile Avatar & Details */}
+                    <div className="px-6 md:px-10 pb-10">
+                        <div className="-mt-20 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <img
+                                src={user.photo || defaultAvatarUrl}
+                                alt={user.name || user.username || 'User profile photo'}
+                                className="w-36 h-26 rounded-full object-cover border-4 border-white shadow-xl bg-zinc-100"
+                            />
 
-                    <form onSubmit={handleCreateUser} className="space-y-5">
-                        
-                        {/* Name */}
-                        <div>
-                            <label className="block text-sm font-medium text-zinc-700 mb-1.5" htmlFor="name">Name</label>
-                            <div className="relative">
-                                <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
-                                    <User size={20} />
-                                </span>
-                                <input 
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    placeholder="Name"
-                                    value={user.name}
-                                    onChange={handleChange}
-                                    className="w-full pl-11 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:bg-white transition" 
-                                    required 
-                                />
+                            <div className="flex flex-wrap items-center gap-3">
+                                <Link 
+                                    to="/create-post"
+                                    className="inline-flex items-center gap-2 bg-zinc-950 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-zinc-800 transition shadow-md"
+                                >
+                                    <PlusIcon size={18} weight="bold" />
+                                    <span>New Post</span>
+                                </Link>
+                                <button 
+                                    type="button"
+                                    onClick={logout}
+                                    className="inline-flex items-center gap-2 border border-zinc-200 text-zinc-700 px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition cursor-pointer"
+                                >
+                                    <SignOutIcon size={18} />
+                                    <span>Exit</span>
+                                </button>                              
+                            </div>                                
+                        </div>
+
+                        <div className="space-y-4">
+                            <div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold text-zinc-950 tracking-tight">
+                                    {user.name || 'User'}
+                                </h1>
+                                <p className="text-zinc-500 text-sm mt-1">
+                                    Personal Blog Member
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div className="flex items-center gap-3 bg-zinc-50 border border-zinc-200/80 rounded-2xl p-4">
+                                    <EnvelopeSimpleIcon size={22} className="text-zinc-700 shrink-0" />
+                                    <div className="min-w-0">
+                                        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                                            Email / Username
+                                        </p>
+                                        <p className="text-sm font-semibold text-zinc-900 truncate">
+                                            {user.username || 'Not available'}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center gap-3 bg-zinc-50 border border-zinc-200/80 rounded-2xl p-4">
+                                    <IdentificationBadgeIcon size={22} className="text-zinc-700 shrink-0" />
+                                    <div className="min-w-0">
+                                        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                                            User ID
+                                        </p>
+                                        <p className="text-sm font-mono font-semibold text-zinc-900">
+                                            #{user.id || 0}
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-
-                        {/* Username */}
-                        <div>
-                            <label className="block text-sm font-medium text-zinc-700 mb-1.5" htmlFor="username">Username</label>
-                            <div className="relative">
-                                <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
-                                    @
-                                </span>
-                                <input
-                                    type="text"
-                                    id="username"
-                                    name="username"
-                                    placeholder="username"
-                                    value={user.username}
-                                    onChange={handleChange}
-                                    className="w-full pl-11 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:bg-white transition" 
-                                    required 
-                                />
-                            </div>
-                        </div>
-
-                        {/* Photo URL */}
-                        <div>
-                            <label className="block text-sm font-medium text-zinc-700 mb-1.5" htmlFor="photo">Photo URL</label>
-                            <div className="relative">
-                                <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
-                                    <ImageIcon size={20} />
-                                </span>
-                                <input
-                                    type="text"
-                                    id="photo"
-                                    name="photo"
-                                    placeholder="photo URL"
-                                    value={user.photo}
-                                    onChange={handleChange}
-                                    className="w-full pl-11 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:bg-white transition"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Password */}
-                        <div>
-                            <label className="block text-sm font-medium text-zinc-700 mb-1.5" htmlFor="password">Password</label>
-                            <div className="relative">
-                                <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
-                                    <Lock size={20}/>
-                                </span>
-                                <input
-                                    type="password"
-                                    id="password"
-                                    name="password"
-                                    placeholder="*********"
-                                    value={user.password}
-                                    onChange={handleChange}
-                                    className="w-full pl-11 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:bg-white transition" 
-                                    required 
-                                />
-                            </div>
-                        </div>
-
-                        {/* Confirm Password */}
-                        <div>
-                            <label className="block text-sm font-medium text-zinc-700 mb-1.5" htmlFor="confirmPassword">Confirm Password</label>
-                            <div className="relative">
-                                <span className="absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-400">
-                                    <Lock size={20}/>
-                                </span>
-                                <input
-                                    type="password"
-                                    id="confirmPassword"
-                                    name="confirmPassword"
-                                    placeholder="*********"
-                                    value={confirmPassword}
-                                    onChange={handleConfirmPassword}
-                                    className="w-full pl-11 pr-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:bg-white transition" 
-                                    required 
-                                />
-                            </div>
-                        </div>
-
-                        {/* Buttons */}
-                        <div className="flex items-center gap-4 pt-4">
-                            <button
-                                type="button"
-                                onClick={handleRedirect}
-                                className="w-1/2 border border-zinc-300 text-zinc-700 font-semibold py-3.5 px-6 rounded-xl hover:bg-zinc-100 transition duration-300 text-center"
-                            >
-                                Cancel
-                            </button>
-                            <button 
-                                type="submit"
-                                disabled={isLoading}
-                                className="w-1/2 bg-zinc-950 text-white font-semibold py-3.5 px-6 rounded-xl hover:bg-zinc-800 transition duration-300 shadow-lg text-center flex items-center justify-center"
-                            >
-                                {isLoading ? <ClipLoader color="#ffffff" size={20} /> : <span>Create</span>}
-                            </button>
-                        </div>
-
-                    </form>    
-                </div>
-
+                    </div>
+                </section>
             </div>
         </main>
     );

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SignOutIcon } from '@phosphor-icons/react';
 import { useAuth } from '../../contexts/UseAuth';
+ 
 
 export const Navbar: React.FC = () => {
     const navigate = useNavigate();

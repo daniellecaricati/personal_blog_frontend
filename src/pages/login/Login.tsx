@@ -117,7 +117,7 @@ export const Login: React.FC = () => {
                         <div className="text-center pt-4 border-t border-zinc-100 mt-6">
                             <p className="text-sm text-zinc-600">
                                 Don't have an account yet? {''}
-                                <Link to="/profile"
+                                <Link to="/create-profile"
                                 className="font-semibold text-zinc-950 hover:underline transition">
                                     Create a new account
                                 </Link>
