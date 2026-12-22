@@ -11,6 +11,7 @@ import { FormTheme } from './components/theme/formTheme/FormTheme';
 import { DeleteTheme } from './components/theme/deleteTheme/DeleteTheme';
 import { PostList } from './components/post/postlist/PostList';
 import { FormPost } from './components/post/formpost/FormPost';
+import { DeletePost } from './components/post/deletepost/DeletePost';
 
 
 const App: React.FC = () => {
@@ -33,6 +34,7 @@ const App: React.FC = () => {
                 <Route path="/posts" element={<PostList />} />
                 <Route path="/create-post" element={<FormPost />} />
                 <Route path="/edit-post/:id" element={<FormPost />} />
+                <Route path="/delete-post/:id" element={<DeletePost />} />
               </Routes>
             </div>
 

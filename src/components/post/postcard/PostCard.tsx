@@ -37,6 +37,10 @@ export const PostCard: React.FC<PostCardProps> = ({post}) => {
                 <h3 className="text-2xl font-extrabold text-zinc-950 tracking-tight break-words">
                     {post.title}
                 </h3>
+
+                <p className="text-sm leading-relaxed text-zinc-700 tracking-tight whitespace-pre-line break-words">
+                    {post.text}
+                </p>
                 {post.theme?.description && (
                     <span className="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-zinc-200 text-zinc-800">
                         {post.theme.description}

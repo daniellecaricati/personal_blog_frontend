@@ -22,6 +22,7 @@ export const FormPost: React.FC = () => {
     const [post, setPost] = useState<Post>({
         id: 0,
         title: '',
+        text: '',
         date: '',
         theme: null,
         user: null, 
@@ -79,10 +80,11 @@ export const FormPost: React.FC = () => {
             setIsLoading(true);
             try {
                 await search<Post>(
-                    `/posts/&{id}`,
+                    `/posts/${id}`,
                     (data) => {
                         if (!ignore) {
-                            setPost(data);
+                            setPost({...data, text: data.text ?? '',
+                            });
                             if(data.theme) {
                                 setSelectedTheme(data.theme);
                             }
@@ -112,7 +114,7 @@ export const FormPost: React.FC = () => {
         };
     }, [id, token, handleLogout]);
 
-    function updateState(e: ChangeEvent<HTMLInputElement>) {
+    function updateState(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
         setPost({
             ...post, [e.target.name]: e.target.value,
             theme: selectedTheme.id !== 0 ? selectedTheme : post.theme,
@@ -150,6 +152,7 @@ export const FormPost: React.FC = () => {
 
         const payload: Post = {
             ...post,
+            text: post.text.trim(),
             theme: selectedTheme.id !== 0 ? selectedTheme : post.theme,
             user: {
                 id: user.id,
@@ -215,9 +218,28 @@ export const FormPost: React.FC = () => {
 
                     <div className="flex flex-col gap-2">
                         <label 
+                            htmlFor="text"
+                            className="text-sm font-semibold text-zinc-700">
+                            Content
+                        </label>
+                        <textarea  
+                            id="text"
+                            name="text"
+                            rows={6}
+                            placeholder="Write your post content here"
+                            value={post.text}
+                            onChange={updateState}
+                            className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:bg-white transition resize-y" 
+                            required 
+                        />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                        <label 
                             htmlFor="theme"
-                            className="text-sm font-semibold text-zinc-700"
-                        > Theme </label>
+                            className="text-sm font-semibold text-zinc-700"> 
+                            Theme 
+                        </label>
                         <select 
                             id="theme"
                             name="theme"

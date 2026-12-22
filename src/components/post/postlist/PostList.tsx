@@ -74,7 +74,7 @@ export const PostList: React.FC = () => {
                     </div>
 
                     <Link 
-                        to="/creat-post"
+                        to="/create-post"
                         className="inline-flex items-center justify-center gap-2 bg-zinc-950 text-white px-6 py-3.5 rounded-full font-semibold hover:bg-zinc-800 transition shadow-lg">
                         <PlusIcon size={20} weight="bold"/>
                         <span>New Post</span>
