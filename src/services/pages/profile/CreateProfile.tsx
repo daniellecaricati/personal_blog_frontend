@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { User, Lock, Image as ImageIcon } from '@phosphor-icons/react';
 import { useNavigate } from 'react-router-dom';
 import { ClipLoader } from 'react-spinners';
-import { createUser } from '../../services/Service';
-import type UserModel from '../../models/User'; //Alias to User.ts from models/User
+import { createUser } from '../../Service';
+import type UserModel from '../../../models/User'; //Alias to User.ts from models/User
 
 
 export const CreateProfile: React.FC = () => {

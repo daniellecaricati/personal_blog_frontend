@@ -2,8 +2,8 @@ import React, {useState, useEffect, type ChangeEvent, type FormEvent } from 'rea
 import {User, Lock, ArrowRight} from '@phosphor-icons/react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ClipLoader } from 'react-spinners';
-import { useAuth } from '../../contexts/UseAuth';
-import type UserLogin from '../../models/UserLogin';
+import { useAuth } from '../../../contexts/UseAuth';
+import type UserLogin from '../../../models/UserLogin';
 
 export const Login: React.FC = () => {
     const navigate = useNavigate();

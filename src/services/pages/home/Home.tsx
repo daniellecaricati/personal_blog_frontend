@@ -1,5 +1,5 @@
 import React from 'react';
-import { ModalPost } from '../../components/post/modalpost/ModalPost';
+import { ModalPost } from '../../../components/post/modalpost/ModalPost';
 import { Link } from 'react-router-dom';
 
 const heroImageUrl: string = "/images/People.jpeg";

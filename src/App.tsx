@@ -1,10 +1,10 @@
 import React from 'react';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
-import {Home} from './pages/home/Home';
+import {Home} from './services/pages/home/Home';
 import { Navbar} from './components/navbar/Navbar';
 import { Footer } from './components/footer/Footer';
-import { CreateProfile } from './pages/profile/CreateProfile';
-import { Login } from './pages/login/Login';
+import { CreateProfile } from './services/pages/profile/CreateProfile';
+import { Login } from './services/pages/login/Login';
 import { AuthProvider } from './contexts/AuthProvider';
 import { ThemeList } from './components/theme/themelist/ThemeList';
 import { FormTheme } from './components/theme/formTheme/FormTheme';
@@ -12,7 +12,7 @@ import { DeleteTheme } from './components/theme/deleteTheme/DeleteTheme';
 import { PostList } from './components/post/postlist/PostList';
 import { FormPost } from './components/post/formpost/FormPost';
 import { DeletePost } from './components/post/deletepost/DeletePost';
-import { Profile } from './pages/profile/Profile';
+import { Profile } from './services/pages/profile/Profile';
 
 
 
@@ -25,7 +25,7 @@ const App: React.FC = () => {
           
             <div className="flex-grow">
               <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<Login />} />
                 <Route path="/home" element={<Home />} />
                 <Route path="/create-profile" element={<CreateProfile />} />
                 <Route path="/login" element={<Login />} />  
