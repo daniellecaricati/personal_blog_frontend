@@ -13,16 +13,19 @@ import { PostList } from './components/post/postlist/PostList';
 import { FormPost } from './components/post/formpost/FormPost';
 import { DeletePost } from './components/post/deletepost/DeletePost';
 import { Profile } from './services/pages/profile/Profile';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 
 
 const App: React.FC = () => {
   return (
-    <AuthProvider>
+    <> 
+    <ToastContainer /> 
+    <AuthProvider> 
       <BrowserRouter>
         <div className="flex flex-col min-h-screen bg-zinc-50">
-          <Navbar />
-          
+          <Navbar />          
             <div className="flex-grow">
               <Routes>
                 <Route path="/" element={<Login />} />
@@ -40,11 +43,11 @@ const App: React.FC = () => {
                 <Route path="/profile" element={<Profile />} />
               </Routes>
             </div>
-
           <Footer />
         </div>    
       </BrowserRouter>
     </AuthProvider>
+    </>
   );
 }
 

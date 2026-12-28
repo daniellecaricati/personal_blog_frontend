@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react';
 import type UserLogin from '../models/UserLogin';
 import { login } from '../services/Service';
 import { AuthContext } from './AuthContext';
+import { ToastAlert } from '../utils/ToastAlert';
 
 interface AuthProviderProps {
     children: ReactNode;
@@ -23,10 +24,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setIsLoading(true);
         try {
             await login('/users/login', userLogin, setUser);
-            alert('User successfully authenticated!');
+            ToastAlert('User successfully authenticated!', 'success');
         } catch (error) {
             console.error('Error logging in:', error);
-            alert('User data is inconsistent or invalid credentials!');
+            ToastAlert('User data is inconsistent or invalid credentials!', 'error');
         }
         setIsLoading(false);
     }

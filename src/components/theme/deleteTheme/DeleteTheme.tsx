@@ -4,6 +4,7 @@ import { ClipLoader } from 'react-spinners';
 import type Theme from '../../../models/Theme';
 import { search, remove } from '../../../services/Service';
 import { useAuth } from '../../../contexts/UseAuth';
+import { ToastAlert } from '../../../utils/ToastAlert';
 
 export const DeleteTheme: React.FC = () => {
     const navigate = useNavigate();
@@ -19,7 +20,7 @@ export const DeleteTheme: React.FC = () => {
 
     useEffect(() => {
         if (token === '') {
-            alert('You must be logged in to access this page.');
+            ToastAlert('You must be logged in to access this page.', 'info');
             navigate('/login');
         }
     }, [token, navigate]);
@@ -70,7 +71,7 @@ export const DeleteTheme: React.FC = () => {
             await remove(`/themes/${id}`, {
                 headers: { Authorization: token, },
             });
-            alert('Theme deleted successfully!');
+            ToastAlert('Theme deleted successfully!', 'success');
             returnToThemes();
         } catch (error: unknown) {
             const message = error instanceof Error ? error.message : String(error);
@@ -78,7 +79,7 @@ export const DeleteTheme: React.FC = () => {
                 handleLogout();
             }else {
                 console.error('Error deleting theme: ', error);
-                alert('Error deleting theme. Please try again.');
+                ToastAlert('Error deleting theme. Please try again.', 'error');
             }
         } finally {
             setIsLoading(false);

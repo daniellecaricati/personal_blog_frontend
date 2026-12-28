@@ -6,6 +6,7 @@ import type Theme from "../../../models/Theme";
 import { ThemeCard } from "../themecard/ThemeCard";
 import { search } from "../../../services/Service";
 import { useAuth } from "../../../contexts/UseAuth";
+import { ToastAlert } from "../../../utils/ToastAlert";
 
 export const ThemeList: React.FC = () => {
     const navigate = useNavigate();
@@ -16,14 +17,14 @@ export const ThemeList: React.FC = () => {
     const token = user.token;
 
     useEffect(() => {
-        if (token === "") {
-            alert("You must be logged in to access this page.");
-            navigate("/login");
+        if (token === '') {
+            ToastAlert('You must be logged in to access this page.', 'info');
+            navigate('/login');
         }
     }, [token, navigate]);
 
     useEffect(() => {
-        if (token === "") return;
+        if (token === '') return;
 
         let ignore = false;
 
@@ -31,7 +32,7 @@ export const ThemeList: React.FC = () => {
             setIsLoading(true);
             try {
                 await search<Theme[]>(
-                    "/themes",
+                    '/themes',
                     (data) => {
                         if (!ignore) {
                             setThemes(data);

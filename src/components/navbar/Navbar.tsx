@@ -2,6 +2,7 @@ import React, {type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SignOutIcon } from '@phosphor-icons/react';
 import { useAuth } from '../../contexts/UseAuth';
+import { ToastAlert } from '../../utils/ToastAlert';
  
 
 export const Navbar: React.FC = () => {
@@ -14,7 +15,7 @@ export const Navbar: React.FC = () => {
 
     function logout() {
         handleLogout();
-        alert('You have been logged out.');
+        ToastAlert('You have been logged out.', 'info');
         navigate('/login');
     }
 

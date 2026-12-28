@@ -4,6 +4,7 @@ import { ClipLoader } from 'react-spinners';
 import type Theme from '../../../models/Theme';
 import { search, register, update } from '../../../services/Service';
 import { useAuth } from '../../../contexts/UseAuth';
+import { ToastAlert } from '../../../utils/ToastAlert';
 
 export const FormTheme: React.FC = () => {
     const navigate = useNavigate();
@@ -21,7 +22,7 @@ export const FormTheme: React.FC = () => {
 
     useEffect(() => {
         if (token === '') {
-            alert('You must be logged in to access this page.');
+            ToastAlert('You must be logged in to access this page.', 'info');
             navigate('/login');
         }
     }, [token, navigate]);
@@ -85,10 +86,10 @@ export const FormTheme: React.FC = () => {
         try {
             if (id !== undefined) {
                 await update<Theme> ('/themes', theme, setTheme, headers);
-                alert('Theme updated successfully!');
+                ToastAlert('Theme updated successfully!', 'success');
             } else {
                 await register<Theme> ('/themes', theme, setTheme, headers);
-                alert('Theme registered successfully!');
+                ToastAlert('Theme registered successfully!', 'success');
             }
             returnToThemes();
         } catch (error: unknown) {
@@ -97,7 +98,7 @@ export const FormTheme: React.FC = () => {
                 handleLogout();
             } else {
                 console.error('Error saving theme: ', error);
-                alert('Error saving theme. Please check your data and try again.');
+                ToastAlert('Error saving theme. Please check your data and try again.', 'error');
             }
         } finally {
             setIsLoading(false);

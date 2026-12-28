@@ -3,7 +3,8 @@ import { User, Lock, Image as ImageIcon } from '@phosphor-icons/react';
 import { useNavigate } from 'react-router-dom';
 import { ClipLoader } from 'react-spinners';
 import { createUser } from '../../Service';
-import type UserModel from '../../../models/User'; //Alias to User.ts from models/User
+import type UserModel from '../../../models/User'; 
+import { ToastAlert } from '../../../utils/ToastAlert';
 
 
 export const CreateProfile: React.FC = () => {
@@ -49,16 +50,22 @@ export const CreateProfile: React.FC = () => {
         setIsLoading(true);
         try {
             await createUser('/users/create', user, setUser);
-            alert('User created successfully!');
+            ToastAlert('User created successfully!', 'success');
+            handleRedirect();
         } catch (err) {
             console.error('Error creating user:', err);
-            alert('Error processing registration! User may already exist.');
+            ToastAlert('Error processing registration! User may already exist.', 'error');
             setUser({ ...user, password: ''});
             setConfirmPassword('');
+        } finally {
+            setIsLoading(false);
         }
-        setIsLoading(false);
     } else {
-        setError('Inconsistent data! Passwords must match and be at least 8 characters long.');
+       if (confirmPassword !== user.password) {
+        ToastAlert('Password do not match', 'error');
+       } else {
+        ToastAlert('Password must be at least 8 characters long.', 'error');
+       }
         setUser({...user, password:''});
         setConfirmPassword('');
     }

@@ -4,6 +4,7 @@ import { ClipLoader } from "react-spinners";
 import type Post from "../../../models/Post";
 import { search, remove } from "../../../services/Service";
 import { useAuth } from "../../../contexts/UseAuth";
+import { ToastAlert } from "../../../utils/ToastAlert";
 
 export const DeletePost: React.FC = () => {
     const navigate = useNavigate();
@@ -25,7 +26,7 @@ export const DeletePost: React.FC = () => {
 
     useEffect(() => {
         if (token === '') {
-            alert('You must be logged in to access this page.');
+            ToastAlert('You must be logged in to access this page.', 'info');
             navigate('/login');
         }
     }, [token, navigate]);
@@ -81,7 +82,7 @@ export const DeletePost: React.FC = () => {
             await remove(`/posts/${id}`, {
                 headers: { Authorization: token, }, 
             });
-            alert('Post deleted successfully!');
+            ToastAlert('Post deleted successfully!', 'success');
             returnToPosts();        
         } catch (error: unknown) {
             const message = error instanceof Error ? error.message : String(error);
@@ -89,7 +90,7 @@ export const DeletePost: React.FC = () => {
                 handleLogout();
             } else {
                 console.error('Error deleting post:', error);
-                alert('Error deleting post. Please try again.')
+                ToastAlert('Error deleting post. Please try again.', 'error')
             }
         } finally {
             setIsLoading(false);

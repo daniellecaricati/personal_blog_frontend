@@ -6,6 +6,7 @@ import type Post from '../../../models/Post';
 import { search } from '../../../services/Service';
 import { useAuth } from '../../../contexts/UseAuth';
 import { PostCard } from '../postcard/PostCard';    
+import { ToastAlert } from '../../../utils/ToastAlert';
 
 export const PostList: React.FC = () => {
     const navigate = useNavigate();
@@ -16,7 +17,7 @@ export const PostList: React.FC = () => {
 
     useEffect(() => {
         if (token === '') {
-            alert('You must be logged in to access this page.');
+            ToastAlert('You must be logged in to access this page.', 'info');
             navigate('/login');
         }
     }, [token, navigate]);

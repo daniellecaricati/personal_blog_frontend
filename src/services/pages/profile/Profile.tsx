@@ -6,6 +6,7 @@ import { useAuth } from "../../../contexts/UseAuth";
 import { ClipLoader } from "react-spinners";
 import type Post from "../../../models/Post";
 import type User from "../../../models/User";
+import { ToastAlert } from "../../../utils/ToastAlert";
 
 export const Profile: React.FC = () => {
     const navigate = useNavigate();
@@ -36,7 +37,7 @@ export const Profile: React.FC = () => {
 
     useEffect(() => {
         if (user.token === '') {
-            alert('You must be logged in to access your profile.');
+            ToastAlert('You must be logged in to access your profile.', 'info');
             navigate('/login');
         }
     }, [user.token, navigate]);
@@ -96,7 +97,7 @@ export const Profile: React.FC = () => {
     async function handleUpdateProfile(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         if (formData.password && formData.password.length < 8) {
-            alert('Password must be at least 8 characters long.');
+            ToastAlert('Password must be at least 8 characters long.', 'error');
             return;
         }
 
@@ -131,14 +132,14 @@ export const Profile: React.FC = () => {
             setProfileUser(nextProfile);
             setFormData((prev) => ({ ...prev, password: '' }));
             setIsEditing(false);
-            alert('Profile updated successfully!');
+            ToastAlert('Profile updated successfully!', 'success');
         } catch (error: unknown) {
             const message = error instanceof Error ? error.message : String(error);
             if (message.includes('401')) {
                 handleLogout();
             } else {
                 console.error('Error updating profile:', error);
-                alert('Could not update profile. Please verify your details and try again.');
+                ToastAlert('Could not update profile. Please verify your details and try again.', 'error');
             }
         } finally {
             setIsSaving(false);
@@ -147,7 +148,7 @@ export const Profile: React.FC = () => {
 
     function logout() {
         handleLogout();
-        alert('You have been logged out.');
+        ToastAlert('You have been logged out.', 'info');
         navigate('/login');
     }
 
