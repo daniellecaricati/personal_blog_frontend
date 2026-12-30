@@ -3,7 +3,7 @@ import type User from '../models/User';
 import type UserLogin from '../models/UserLogin';
 
 const api = axios.create({
-    baseURL: 'https://personal-blog-backend-ts1o.onrender.com',
+    baseURL: import.meta.env.VITE_API_URL
 });
 
 export const createUser = async (url: string, userData: User, setData: (data: User) => void) => {
