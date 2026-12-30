@@ -14,7 +14,7 @@ export const Profile: React.FC = () => {
 
     const defaultAvatarUrl: string = 'https://randomuser.me/api/portraits/women/44.jpg';
 
-    const defaultCoverUrl: string = 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1400&auto=format&fit=crop';
+    const defaultCoverUrl: string = 'https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D';
 
     const[profileUser, setProfileUser] = useState({
         id: user.id,
@@ -293,7 +293,7 @@ export const Profile: React.FC = () => {
                                         />
                                     </div>
 
-                                    <div className="flex flex=col gap-1.5">
+                                    <div className="flex flex-col gap-1.5">
                                         <label
                                             htmlFor="username"
                                             className="text-sm font-semibold text-zinc-700">

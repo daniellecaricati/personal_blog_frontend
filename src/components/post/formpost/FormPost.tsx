@@ -5,6 +5,7 @@ import type Post from "../../../models/Post";
 import type Theme from "../../../models/Theme";
 import { search, register, update } from "../../../services/Service";
 import { useAuth } from "../../../contexts/UseAuth";
+import { ToastAlert } from "../../../utils/ToastAlert";
 
 export const FormPost: React.FC = () => {
     const navigate = useNavigate();
@@ -32,7 +33,7 @@ export const FormPost: React.FC = () => {
 
     useEffect(() => {
         if (token === '') {
-            alert('You must be logged in to access this page.');
+            ToastAlert('You must be logged in to access this page.', 'info');
             navigate('/login')
         }
     }, [token, navigate]);
@@ -170,10 +171,10 @@ export const FormPost: React.FC = () => {
         try {
             if (id !== undefined) {
                 await update<Post>('/posts', payload, setPost, headers);
-                alert('Post updated successfully!');
+                ToastAlert('Post updated successfully!','success');
             } else {
-            await register<Post>('/posts', payload, setPost, headers);
-            alert('Post registered successfully!');
+                await register<Post>('/posts', payload, setPost, headers);
+                ToastAlert('Post registered successfully!', 'success');
             }
             returnToPosts();
         } catch (error: unknown) {
@@ -182,7 +183,7 @@ export const FormPost: React.FC = () => {
                 handleLogout();
             } else {
                 console.error('Error saving post:', error);
-                alert('Error saving post. Please check your data and try again.');
+                ToastAlert('Error saving post. Please check your data and try again.','error');
             }
         } finally {
         setIsLoading(false);
